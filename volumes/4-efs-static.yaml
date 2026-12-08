@@ -48,3 +48,18 @@ spec:
     - name: expense-efs
       persistentVolumeClaim:
         claimName: expense-efs
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+spec:
+  type: LoadBalancer
+  selector:
+    purpose: efs-static
+  ports:
+  - name: nginx-svc-port
+    protocol: TCP
+    port: 80 # this is service port
+    targetPort: 80 # this is container port
+    nodePort: 30007
